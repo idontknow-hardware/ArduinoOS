@@ -10,7 +10,7 @@ void Clock();
 void ClockScreen(); 
 void Sett(); 
 void SettScreen(); 
-void Dino(); 
+void Dino();
 void DinoScreen(); 
 void Przeg(); 
 void PrzegScreen(); 
@@ -68,6 +68,8 @@ struct App {
 };
 uint8_t works = 0;
 uint8_t working[3] = {};
+uint16_t m_x_center;
+uint16_t m_y_center;
 const App apps[] PROGMEM = {
   { "Zegar",      "Clock",    Clock, ClockScreen, zegar       },
   { "Ustawienia",   "Settings", Sett,  SettScreen,  ustawienia  },
@@ -88,7 +90,7 @@ void DrawLauncher() {
   const uint8_t *iconPtr = (const uint8_t *)pgm_read_ptr(&(apps[selApp].icon));
   if (iconPtr) u8g2.drawXBMP(56, 10, 16, 16, iconPtr);
 
-  u8g2.setFont(u8g2_font_6x10_tr);
+  u8g2.setFont(u8g2_font_5x7_tr);
   
 
   const char *nmPtr = (jezyk == 0) ? apps[selApp].namePL : apps[selApp].nameEN;
@@ -129,17 +131,20 @@ EEPROM.update(15, 1);
   for (int i = 0;  i < 9;  i++) {
     name[i] = EEPROM.read(i + 3); 
   }
-  u8g2.begin();  
+  u8g2.begin();
   bool check; 
   uint8_t free;  
+  m_x_center = analogRead(A1);
+  m_y_center = analogRead(A2);;
+#if defined(LADOWANIE)
   for (int iu = 0;  iu < 5;  iu++) {
     u8g2.firstPage(); 
     do {
-      u8g2.setFont(u8g2_font_6x10_tr);        
+      u8g2.setFont(u8g2_font_5x7_tr);        
       u8g2.setCursor(32, 32);   
       print(F("WITAM"), F("WELCOME")); 
       u8g2.setFont(u8g2_font_5x7_tr); 
-      u8g2.drawFrame(32, 55, 64, 5); 
+      u8g2.drawFrame(32, 55, 64, 5);
 
  
       if (op == 0) { 
@@ -183,6 +188,7 @@ EEPROM.update(15, 1);
       RGB(1, 0, 0);
     }
   }
+#endif
   RGB(0, 0, 0);
 }
 
@@ -198,7 +204,7 @@ if (app > -1) {
       switch(str) {
         case 0: {
         u8g2.setCursor(10, 15); 
-        u8g2.setFont(u8g2_font_6x10_tr); 
+        u8g2.setFont(u8g2_font_5x7_tr); 
         printo(F("CONFIG(0/5)")); 
         u8g2.setCursor(0, 46); 
         u8g2.setFont(u8g2_font_5x7_tr); 
@@ -212,7 +218,7 @@ if (app > -1) {
         }
         case 1: {
         u8g2.setCursor(10, 15); 
-        u8g2.setFont(u8g2_font_6x10_tr); 
+        u8g2.setFont(u8g2_font_5x7_tr); 
         print(F("KONFIGURACJA(1/5)"), F("CONFIG(1/5)")); 
         u8g2.setFont(u8g2_font_5x7_tr); 
         u8g2.setCursor(0, 30); 
@@ -224,7 +230,7 @@ if (app > -1) {
         }
         case 2: {
         u8g2.setCursor(10, 15); 
-        u8g2.setFont(u8g2_font_6x10_tr); 
+        u8g2.setFont(u8g2_font_5x7_tr); 
         print(F("KONFIGURACJA(2/5)"), F("CONFIG(2/5)"));   
         u8g2.setFont(u8g2_font_5x7_tr); 
         u8g2.setCursor(0, 30); 
@@ -236,7 +242,7 @@ if (app > -1) {
         }
         case 3: {
         u8g2.setCursor(10, 10); 
-        u8g2.setFont(u8g2_font_6x10_tr); 
+        u8g2.setFont(u8g2_font_5x7_tr); 
         print(F("KONFIGURACJA(3/5)"), F("CONFIG(3/5)"));   
         u8g2.setFont(u8g2_font_5x7_tr); 
         u8g2.setCursor(0, 20); 
@@ -251,7 +257,7 @@ if (app > -1) {
         }
         case 4: {
         u8g2.setCursor(10, 10); 
-        u8g2.setFont(u8g2_font_6x10_tr); 
+        u8g2.setFont(u8g2_font_5x7_tr); 
         print(F("KONFIGURACJA(4/5)"), F("CONFIG(4/5)"));   
         u8g2.setFont(u8g2_font_5x7_tr); 
         u8g2.setCursor(0, 20); 
@@ -288,10 +294,10 @@ if (app > -1) {
       moveMouse(i);
       X = GetMouseX();
       Y = GetMouseY();
-      Serial.println("X: ");
-      Serial.print(X);
-      Serial.println("Y: ");
-      Serial.print(Y);
+      //Serial.println("X: ");
+      //Serial.print(X);
+      //Serial.println("Y: ");
+      //Serial.print(Y);
     }  
   if (Check() == 1) {
     s = 1; 

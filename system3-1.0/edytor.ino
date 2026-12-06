@@ -1,3 +1,4 @@
+
 int8_t obframe = 0;
 int8_t lastframe = -1;
 bool frame[4][8];
@@ -32,6 +33,10 @@ if (i == '5') {
 }
 }
 void edytor() {
+  if (plikMenu != -1) {
+    modeE = 1;
+  }
+if (modeE == 1) {
   if (GetFileType(plikMenu) == TYPE_ANIMATION) {
     frames = 4;
     roz = 4;
@@ -39,9 +44,7 @@ void edytor() {
     frames = 16;
     roz = 8;
   }
-  if (plikMenu != 1) {
-    modeE = 1;
-  }
+
   if (i == 'B') {
     saveFrame();
     if (obframe < frames - 1) obframe++;
@@ -56,7 +59,7 @@ void edytor() {
   if (lastframe != obframe) {
     loadFrame();
     lastframe = obframe;
-  }
+  }}
 }
 void loadFrame() {
   uint8_t frameSize = (roz == 4) ? 16 : 4;

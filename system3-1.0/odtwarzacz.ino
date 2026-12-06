@@ -1,3 +1,4 @@
+
 uint8_t oobframe = 0;
 uint8_t file = 0;
 long ostat = 0;
@@ -62,7 +63,7 @@ if (oobframe > framess - 1) {
 if (GetFileType(file) == TYPE_NOTE) {
 file++;
 }
-if (file > 10 || file < 0) {
+if (file > Max_Files || file < 0) {
   file = 0;
 }
 }

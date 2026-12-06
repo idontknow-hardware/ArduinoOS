@@ -1,4 +1,4 @@
-
+int8_t scrollx = 0;
 uint8_t s_file = 0;
 bool n_file = 0;
 uint8_t type = 0;
@@ -28,7 +28,7 @@ void PrzegScreen() {
   DrawButton(16, 16, 9, "New file ");
   plikPodMyszka = -1;
 
-for (int x = 0; x < 11; x++) {
+for (int x = 0; x < Max_Files; x++) {
   uint8_t type = GetFileType(x);
   uint8_t flag = getFileFlag(x);
   
@@ -37,22 +37,22 @@ for (int x = 0; x < 11; x++) {
   if (prawidlowyTyp) {
 
     if (flag == FLAG_DELETE) {
-      u8g2.drawXBMP(x * 8, 32, 8, 8, KOSZ);
+      u8g2.drawXBMP(x * 8 + scrollx, 32, 8, 8, KOSZ);
     } 
     else if (flag >= FLAG_CORRUPTED) {
 
-      u8g2.drawXBMP(x * 8, 32, 8, 8, KOSZ); 
+      u8g2.drawXBMP(x * 8 + scrollx, 32, 8, 8, KOSZ); 
     } 
     else {
 
-      if (type == TYPE_NOTE) u8g2.drawXBMP(x * 8, 32, 8, 8, NOTKA);
-      if (type == TYPE_DATA) u8g2.drawXBMP(x * 8, 32, 8, 8, DANE);
-      if (type == TYPE_ANIMATION) u8g2.drawXBMP(x * 8, 32, 8, 8, ANIMACJA);
-      if (type == TYPE_BANIMATION) u8g2.drawXBMP(x * 8, 32, 8, 8, ANIMACJAL);
+      if (type == TYPE_NOTE) u8g2.drawXBMP(x * 8 + scrollx, 32, 8, 8, NOTKA);
+      if (type == TYPE_DATA) u8g2.drawXBMP(x * 8 + scrollx, 32, 8, 8, DANE);
+      if (type == TYPE_ANIMATION) u8g2.drawXBMP(x * 8 + scrollx, 32, 8, 8, ANIMACJA);
+      if (type == TYPE_BANIMATION) u8g2.drawXBMP(x * 8 + scrollx, 32, 8, 8, ANIMACJAL);
     }
 
 
-    int xStart = x * 8;
+    int xStart = x * 8 + scrollx;
     int xEnd = xStart + 8;
     int yStart = 32; 
     int yEnd = yStart + 8;
@@ -82,7 +82,6 @@ if (plikPodMyszka != -1) {
   }
 if (Serial.available()) {
   int c = Serial.read();
-
   if (c == 'D' && menus == 0) {
     int8_t f = FirstFree();
 
@@ -170,8 +169,11 @@ void Przeg() {
     menu = 0;
     return;
   }
-
-  DEBUG_PRINTLN(type);
+  if (i == 'B') {
+    scrollx++;
+  }if (i == 'C') {
+    scrollx--;
+  }
 if (n_file == 0) {
   if (menu == 0) {
 if (X > 14 && Y > 8 && X < 60 && Y < 18) {
@@ -180,8 +182,6 @@ if (X > 14 && Y > 8 && X < 60 && Y < 18) {
 if (i == '5' && menu == 0 && plikPodMyszka != -1) {
   plikMenu = plikPodMyszka;
   menu = 1;
-  DEBUG_PRINTLN("HALO!");
-
 }
 }else {
 if (i == '5' && X >= 16 && X < 53 && Y >= 54 && Y <= 63) {
@@ -234,10 +234,11 @@ if (i == '5' && X >= 16 && X < 53 && Y >= 54 && Y <= 63) {
   }
   }if (s_file == 1) {
     if (p == 0) {
+      if (mouseY > 24){
     char naz = getKeyboard();
     if (i == '5') {
       UpdateTable(naz);
-    }}else {
+    }}}else {
       setFileFlag(freef, FLAG_IS);
       FileTypeUpdate(type, freef);
       UpdateFileName(freef);

@@ -23,6 +23,7 @@ uint8_t blad = 0;
 int8_t temp = 0;
 long czasT;
 long czasZT;
+uint16_t Max_Files = (EEPROM.length() - 64) / 64;
 void print(const __FlashStringHelper* pl, const __FlashStringHelper* en) {
   if (jezyk == 0) u8g2.print(pl);
   else            u8g2.print(en);
@@ -68,8 +69,8 @@ void moveMouse(char i) {
   }
   if (joystick == 1) {
   if (urz == PORT_JOYSTICK) {
-  mouseX = mouseX + ((analogRead(A1) - 503) / 20);
-  mouseY = mouseY + ((analogRead(A2) - 519) / 20);
+  mouseX = mouseX + ((analogRead(A1) - m_x_center) / 20);
+  mouseY = mouseY + ((analogRead(A2) - m_y_center) / 20) * -1;
     DEBUG_PRINTLN("Przesunięcie X, Y:");
     DEBUG_PRINT(analogRead(A1));
     DEBUG_PRINT(" ");
@@ -125,7 +126,7 @@ uint16_t GetFileAddress(uint8_t plik) {
 
 uint8_t FreeFiles() {
   freefiles = 0;
-  for (uint8_t i = 0; i < 11; i++) {
+  for (uint8_t i = 0; i < Max_Files; i++) {
     uint16_t addr = GetFileAddress(i);
     uint8_t fType = EEPROM.read(addr + Type);
     uint8_t fFlag = EEPROM.read(addr + Flag);
@@ -142,7 +143,7 @@ uint8_t GetFileType(uint8_t plik) {
 }
 
 int8_t FirstFree() {
-  for (uint8_t i = 0; i < 11; i++) {
+  for (uint8_t i = 0; i < Max_Files; i++) {
     uint16_t addr = GetFileAddress(i);
     uint8_t fileType = EEPROM.read(addr + Type);
     uint8_t fileFlag = EEPROM.read(addr + Flag);
@@ -191,6 +192,7 @@ void UpdateTable(char ok) {
   o++;
   if (o == 8) {
     p = 1;
+    o = 0;
   }
 }
 
@@ -387,5 +389,9 @@ void Info() {
   printo(" Batt: ");
   printo(Battery());
   printo(" RAM: ");
+  #if defined(ARDUINO_AVR_UNO)
   printo(2048 - freeRam());
+  #elif defined(ARDUINO_AVR_MEGA2560)
+  printo(8192 - freeRam());
+  #endif
 }
