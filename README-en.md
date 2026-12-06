@@ -14,7 +14,7 @@ Legend: 🟩 - error of low importance to the operation of the system (typos, er
 
 🟥 - High severity error for system operation (errors in functions that are required for operation of system)
 Statuses: Suspected - the bug hasn't been verified, but there is a suspicion that such a problem exists.
-
+🟥🟥 - 
 Confirmed - the bug exists, but hasn't been fixed.
 
 Fixed - the bug has been fixed.
@@ -24,6 +24,17 @@ The bug never existed (suspicions were not confirmed)
 1. The function returning the number of free files does not take into account deleted files. a) Severity: 🟩 b) Effects: During startup, the user is only informed about files that have not been saved yet. c) Statute: confirmed. d) from: ?. e) version of system that repairs the bug: pre7af3-1.0
 2. The number of applications in the menu overlaps with the information bar. a) Severity: 🟩 b) Impact: The user cannot see the sequence number of the application they are selecting (the name remains visible). c) Status: Confirmed. d) From: pre7f3-1.0 e) System version that fixes the bug: pre7af3-1.0
 3. For unknown reasons, the "Settings" menu displays its name in both Polish and English simultaneously. a) Severity: 🟩 b) Impact: Negligible; the user can still identify the application. Notes: Cause unknown. c) Status: Confirmed. d) From: ? e) System version that fixes the bug: pre8f3-1.0
+4. Before opening an animation file through the file browser, the animation editor may overwrite byte 0, which is required for system operation (the system's Magic Number is located there).
+a) Severity: 🟥🟥
+b) Effects: Restarting the configuration process, thus deleting data.
+c) Status: Confirmed
+d) Since: 1.0
+e) System version that fixes the error: None
+5. The file browser allows you to create one file at system startup (to create more, restarts are required).
+a) Severity: 🟧
+b) Effects: Impeding system operation
+c) Since: 1.0
+e) System version that fixes the error: None
 ## Development plan
 NOTE: THIS IS NOT A PROMISE. IF I FIND SOMETHING TOO DIFFICULT TO IMPLEMENT, IT SIMPLY WON'T BE ADDED!
 
