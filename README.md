@@ -23,6 +23,8 @@ Legenda:
 
 🟥 - błąd o wysokiej ważności dla działania systemu (błędy w funkcjach które są wymagane do działania systemu)
 
+🟥🟥 - błąd o wysokiej ważności dla bezpieczeństwa danych (nadpisywanie bajtów konfiguracyjnych itp)
+
 Statusy:
 Podejrzenie - nie sprawdzony błąd, jednak jest podejrzenie że jest taki problem
 
@@ -50,6 +52,17 @@ Błąd nigdy nie istniał (podejrzenia się nie sprawdziły)
  c) Status: potwierdzenie
  d) Od: ?
  e) wersja systemu która naprawia błąd: pre8f3-1.0
+4. Przed otwarciem jakiegoś pliku animacji poprzez przeglądarkę plików edytor animacji może nadpisać bajt 0 który jest wymagany do działania systemu (znajduje się tam Magic number systemu)
+   a) Ważność: 🟥🟥
+   b) Skutki: rozpoczęcie konfiguracji od nowa a co za tym idzie usunięcie danych.
+   c) Status: potwierdzenie
+   d) Od: 1.0
+   e) wersja systemu która naprawia błąd: brak
+5. Przeglądarka plików pozwala wytworzyć jeden plik na start systemu (aby stworzyć więcej wymagane restarty)
+   a) Ważność: 🟧
+   b) Skutki: utrudnianie działania systemu
+   c) Od: 1.0
+   e) wersja systemu która naprawia błąd: brak
 ## Plan rozwoju
 UWAGA! NIE JEST TO OBIETNICA, JEŚLI STWIERDZĘ ŻE COŚ JEST ZA TRUDNE DO ZAIMPLEMENTOWANIA TO ZWYCZAJNIE NIE ZOSTANIE DODANE!
 1. Statystyki systemowe☑️
