@@ -14,7 +14,7 @@ Legend: 🟩 - error of low importance to the operation of the system (typos, er
 
 🟥 - High severity error for system operation (errors in functions that are required for operation of system)
 Statuses: Suspected - the bug hasn't been verified, but there is a suspicion that such a problem exists.
-🟥🟥 - 
+🟥🟥 - high severity error for data security (overwriting configuration bytes, etc.)
 Confirmed - the bug exists, but hasn't been fixed.
 
 Fixed - the bug has been fixed.
