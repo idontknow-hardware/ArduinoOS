@@ -57,12 +57,12 @@ Błąd nigdy nie istniał (podejrzenia się nie sprawdziły)
    b) Skutki: rozpoczęcie konfiguracji od nowa a co za tym idzie usunięcie danych.
    c) Status: potwierdzenie
    d) Od: 1.0
-   e) wersja systemu która naprawia błąd: brak
+   e) wersja systemu która naprawia błąd: 1.0.1
 5. Przeglądarka plików pozwala wytworzyć jeden plik na start systemu (aby stworzyć więcej wymagane restarty)
    a) Ważność: 🟧
    b) Skutki: utrudnianie działania systemu
    c) Od: 1.0
-   e) wersja systemu która naprawia błąd: brak
+   e) wersja systemu która naprawia błąd: 1.0.1
 ## Plan rozwoju
 UWAGA! NIE JEST TO OBIETNICA, JEŚLI STWIERDZĘ ŻE COŚ JEST ZA TRUDNE DO ZAIMPLEMENTOWANIA TO ZWYCZAJNIE NIE ZOSTANIE DODANE!
 1. Statystyki systemowe☑️
@@ -79,6 +79,7 @@ UWAGA! NIE JEST TO OBIETNICA, JEŚLI STWIERDZĘ ŻE COŚ JEST ZA TRUDNE DO ZAIMP
 8. pre7af3-1.0 - naprawiono błędy 1 i 2 *Wydano: 22.10.2026*
 9. pre8f3-1.0 - naprawiono błąd 3, dodano statystyki systemowe *Wydano: 23.10.2026*
 10. 1.0 - dodano animacje i ulepszone animacje *Wydano: 25.10.2026*
+11. 1.0.1 - naprawiono błędy 4 i 5, wprowadzono podstawową obsługę Arduino Mega, wprowadzono przewijanie plików w przeglądarce plików oraz dodano flagę usuwającą ekran ładowania. UWAGA! To pierwsza wersja rozwijana przeze mnie na Arduino Mega, może nie działać poprawnie na Arduino Uno mimo że dołożyłem wszelkich starań żeby tak było
 
 ## Wymagania
 **Wymagania minimalne**:
