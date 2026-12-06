@@ -79,7 +79,7 @@ UWAGA! NIE JEST TO OBIETNICA, JEŚLI STWIERDZĘ ŻE COŚ JEST ZA TRUDNE DO ZAIMP
 8. pre7af3-1.0 - naprawiono błędy 1 i 2 *Wydano: 22.10.2026*
 9. pre8f3-1.0 - naprawiono błąd 3, dodano statystyki systemowe *Wydano: 23.10.2026*
 10. 1.0 - dodano animacje i ulepszone animacje *Wydano: 25.10.2026*
-11. 1.0.1 - naprawiono błędy 4 i 5, wprowadzono podstawową obsługę Arduino Mega, wprowadzono przewijanie plików w przeglądarce plików oraz dodano flagę usuwającą ekran ładowania. UWAGA! To pierwsza wersja rozwijana przeze mnie na Arduino Mega, może nie działać poprawnie na Arduino Uno mimo że dołożyłem wszelkich starań żeby tak było
+11. 1.0.1 - naprawiono błędy 4 i 5, wprowadzono podstawową obsługę Arduino Mega, wprowadzono przewijanie plików w przeglądarce plików oraz dodano flagę usuwającą ekran ładowania. UWAGA! To pierwsza wersja rozwijana przeze mnie na Arduino Mega, może nie działać poprawnie na Arduino Uno mimo że dołożyłem wszelkich starań żeby tak było *Wydano: 6.12.2026*
 
 ## Wymagania
 **Wymagania minimalne**:
