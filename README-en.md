@@ -29,12 +29,12 @@ a) Severity: 🟥🟥
 b) Effects: Restarting the configuration process, thus deleting data.
 c) Status: Confirmed
 d) Since: 1.0
-e) System version that fixes the error: None
+e) System version that fixes the error: 1.0.1
 5. The file browser allows you to create one file at system startup (to create more, restarts are required).
 a) Severity: 🟧
 b) Effects: Impeding system operation
 c) Since: 1.0
-e) System version that fixes the error: None
+e) System version that fixes the error: 1.0.1
 ## Development plan
 NOTE: THIS IS NOT A PROMISE. IF I FIND SOMETHING TOO DIFFICULT TO IMPLEMENT, IT SIMPLY WON'T BE ADDED!
 
@@ -52,8 +52,7 @@ NOTE: THIS IS NOT A PROMISE. IF I FIND SOMETHING TOO DIFFICULT TO IMPLEMENT, IT 
 8. pre7af3-1.0 - fixed bugs 1 and 2. *Released: 22.10.2026*
 9. pre8f3-1.0 - fixed bug 3, added system statistics. *Released: 23.10.2026*
 10. 1.0 - added animations and better animations *Released: 25.10.2026*
-11. 
-1.0.1 - fixed bugs 4 and 5, introduced basic support for Arduino Mega, added file scrolling in the file browser, and included a flag to disable the loading screen. NOTE! This is the first version I have developed for the Arduino Mega; it may not function correctly on the Arduino Uno, even though I have made every effort to ensure it does. *Released: 6.12.2026*
+11. 1.0.1 - fixed bugs 4 and 5, introduced basic support for Arduino Mega, added file scrolling in the file browser, and included a flag to disable the loading screen. NOTE! This is the first version I have developed for the Arduino Mega; it may not function correctly on the Arduino Uno, even though I have made every effort to ensure it does. *Released: 6.12.2026*
 ## Requirements
 Minimum requirements:
 
